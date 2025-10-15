@@ -1,5 +1,10 @@
-import plantbox as pb
-from visualisation.vtk_tools import *
+try:
+    import plantbox as pb
+    from visualisation.vtk_tools import *
+except ImportError as e:
+    print(f'{e} ;\nimporting from PASE root dir')
+    from pase.CROPS.CPlantBox import plantbox as pb
+    from pase.CROPS.CPlantBox.src.visualisation.vtk_tools import *
 
 import time
 import numpy as np

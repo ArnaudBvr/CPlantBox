@@ -1,8 +1,14 @@
 import vtk
 import numpy as np
 
-from rsml.rsml_writer import write_rsml as write_rsml2  # to write a rsml (no other dependencies)
-from rsml.rsml_writer import Metadata
+try:
+    from rsml.rsml_writer import write_rsml as write_rsml2  # to write a rsml (no other dependencies)
+    from rsml.rsml_writer import Metadata
+except ImportError as e:
+    print(f'{e} ;\nimporting from PASE root dir')
+    from pase.CROPS.CPlantBox.src.rsml.rsml_writer import \
+        write_rsml as write_rsml2  # to write a rsml (no other dependencies)
+    from pase.CROPS.CPlantBox.src.rsml.rsml_writer import Metadata
 
 """ 
 VTK Tools, by Daniel Leitner (refurbished 6/2020) 
